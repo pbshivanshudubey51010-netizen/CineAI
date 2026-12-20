@@ -1,13 +1,13 @@
-
 {
   "name": "cineai-backend",
   "version": "1.0.0",
-  "description": "CineAI video generation backend",
+  "description": "CineAI AI Video Generation Platform",
   "main": "api.js",
   "scripts": {
     "start": "node api.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
   }
 }
