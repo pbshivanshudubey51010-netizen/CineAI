@@ -1,1 +1,89 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineAI - AI Video Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b16;color:white;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25283a}
+.logo{font-size:26px;font-weight:bold;color:#a78bfa}
+nav a{color:#ccc;text-decoration:none;margin-left:16px;font-size:14px}
+.hero{text-align:center;padding:65px 18px 35px}
+.hero h1{font-size:clamp(34px,7vw,58px);margin-bottom:15px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#a5a9bd;line-height:1.7}
+.studio{max-width:720px;margin:25px auto;padding:24px;background:#15182a;border:1px solid #34304e;border-radius:18px}
+label{display:block;margin:15px 0 9px;color:#ddd}
+textarea,select,input{width:100%;padding:14px;border-radius:10px;border:1px solid #373a50;background:#0c1020;color:white;font-size:15px}
+textarea{height:110px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{background:linear-gradient(90deg,#7c3aed,#4f46e5);border:0;color:white;padding:15px;border-radius:10px;font-size:16px;font-weight:bold;width:100%;margin-top:20px}
+button:active{opacity:.8}
+.note{color:#9299ae;font-size:12px;margin-top:12px;line-height:1.5}
+.features{padding:40px 6%;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.card{background:#15182a;border:1px solid #292d43;padding:25px 12px;border-radius:14px}
+.card p{color:#a5a9bd;font-size:13px;margin-top:10px}
+footer{text-align:center;padding:30px;color:#858ba0;border-top:1px solid #25283a}
+@media(max-width:600px){nav a{margin-left:8px;font-size:12px}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.studio{margin:20px 12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎬 CineAI</div>
+<nav><a href="#studio">Create</a><a href="#features">Features</a></nav>
+</header>
+<section class="hero">
+<h1>Your Imagination.<br><span>Powered by AI.</span></h1>
+<p>Create videos from text and images with your AI creative studio.</p>
+</section>
+<section class="studio" id="studio">
+<h2>✨ Create Your Video</h2>
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="A cinematic view of a futuristic city at sunset..."></textarea>
+<div class="grid">
+<div>
+<label>Creation Mode</label>
+<select id="mode">
+<option>Text to Video</option>
+<option>Image to Video</option>
+</select>
+</div>
+<div>
+<label>Aspect Ratio</label>
+<select id="ratio">
+<option>16:9</option><option>9:16</option><option>1:1</option>
+</select>
+</div>
+</div>
+<label>Duration</label>
+<select id="duration">
+<option>5 minutes</option>
+<option>10 minutes</option>
+<option>20 minutes</option>
+</select>
+<button onclick="generate()">Generate Video ✨</button>
+<p class="note" id="status">Demo interface: real AI generation will be connected later.</p>
+</section>
+<section class="features" id="features">
+<h2>One Studio. Endless Creativity.</h2>
+<div class="cards">
+<div class="card"><h3>🎥 Text to Video</h3><p>Turn your ideas into video concepts.</p></div>
+<div class="card"><h3>🖼️ Image to Video</h3><p>Bring your images to life.</p></div>
+<div class="card"><h3>🎵 AI Audio</h3><p>Plan sound for your creations.</p></div>
+</div>
+</section>
+<footer>© 2026 CineAI Studio. Built for creativity.</footer>
+<script>
+function generate(){
+const prompt=document.getElementById('prompt').value.trim();
+const status=document.getElementById('status');
+if(!prompt){status.textContent="Please describe your video first.";return;}
+status.textContent="Your project brief is ready! Real AI video generation will be enabled after API integration.";
+}
+</script>
+</body>
+</html>
