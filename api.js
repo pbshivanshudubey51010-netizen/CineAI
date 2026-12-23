@@ -3,42 +3,79 @@ const cors = require("cors");
 
 const app = express();
 
-app.use(cors({
-  origin: [
-    "https://YOUR-USERNAME.github.io"
-  ]
-}));
-
+// Middleware
+app.use(cors());
 app.use(express.json());
 
+// Server status
 app.get("/", (req, res) => {
   res.json({
-    name: "CineAI",
-    version: "3.0",
-    status: "Backend Ready",
-    aiConnected: false
+    success: true,
+    name: "CineAI Backend",
+    message: "CineAI API is running!",
+    version: "1.0.0"
   });
 });
 
-app.post("/api/generate", (req, res) => {
-  const { prompt, mode, duration, ratio } = req.body;
-
-  if (!prompt || !mode) {
-    return res.status(400).json({
-      error: "Prompt and mode are required"
-    });
-  }
-
+// Health check
+app.get("/api/health", (req, res) => {
   res.json({
     success: true,
-    message: "Project request received",
-    project: { prompt, mode, duration, ratio },
-    generationStatus: "demo"
+    status: "online",
+    service: "CineAI"
   });
 });
 
+// Video generation API
+app.post("/api/generate", async (req, res) => {
+  try {
+    const { prompt, mode } = req.body;
+
+    if (!prompt || !prompt.trim()) {
+      return res.status(400).json({
+        success: false,
+        error: "Please enter a video prompt."
+      });
+    }
+
+    const selectedMode = mode || "text-to-video";
+
+    const project = {
+      id: "cineai-" + Date.now(),
+      prompt: prompt.trim(),
+      mode: selectedMode,
+      status: "pending",
+      message: "Request received successfully.",
+      createdAt: new Date().toISOString()
+    };
+
+    return res.status(200).json({
+      success: true,
+      message: "CineAI received your video request!",
+      project: project
+    });
+
+  } catch (error) {
+    console.error("Generation Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      error: "Internal server error."
+    });
+  }
+});
+
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    error: "API route not found."
+  });
+});
+
+// Start server
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log("CineAI Backend running on port " + PORT);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`CineAI server running on port ${PORT}`);
 });
